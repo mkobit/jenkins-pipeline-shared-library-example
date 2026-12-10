@@ -8,7 +8,13 @@ on:
       - '**.md'
       - 'LICENSE.txt'
       - '.gitignore'
+      - 'local-jenkins/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE.txt'
+      - '.gitignore'
+      - 'local-jenkins/**'
   workflow_dispatch:
 
 permissions: {}
@@ -32,6 +38,6 @@ jobs:
         with:
           java-version: 21
           distribution: temurin
-      - uses: gradle/actions/setup-gradle@v6.1.0
+      - uses: gradle/actions/setup-gradle@v6.1.1
       - name: Build
         run: ./gradlew build --continue
