@@ -23,15 +23,15 @@ jobs:
     env:
       DEVELOCITY_PUBLISH: "1"
     steps:
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
         with:
           path: example
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
         with:
           repository: mkobit/jenkins-pipeline-shared-libraries-gradle-plugin
           ref: ${{ inputs.plugin-ref }}
           path: jenkins-pipeline-shared-libraries-gradle-plugin
-      - uses: actions/setup-java@v5.3.0
+      - uses: actions/setup-java@v6.2.0
         with:
           java-version: 21
           distribution: temurin
