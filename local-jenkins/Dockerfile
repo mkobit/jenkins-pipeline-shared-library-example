@@ -1,4 +1,4 @@
-FROM jenkins/jenkins:2.585-jdk21
+FROM jenkins/jenkins:2.586-jdk21
 
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
 
