@@ -4,11 +4,15 @@ updates:
     target-branch: "main"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "quarterly"
+    commit-message:
+      prefix: "build"
+      prefix-development: "build"
+      include: "scope"
     labels:
       - "infra"
     cooldown:
-      default-days: 60
+      default-days: 21
     allow:
       - dependency-name: "io.jenkins:*"
       - dependency-name: "io.jenkins.*:*"
@@ -26,17 +30,22 @@ updates:
       jenkins-plugins:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "quarterly"
+    commit-message:
+      prefix: "build"
+      prefix-development: "build"
+      include: "scope"
     labels:
       - "infra"
     cooldown:
-      # Gradle wrapper and test-framework bumps can land quickly; Jenkins plugin
-      # dependencies managed by the BOM are in the ignore list below.
-      default-days: 14
+      default-days: 21
     ignore:
       - dependency-name: "io.jenkins:*"
       - dependency-name: "io.jenkins.*:*"
@@ -63,48 +72,98 @@ updates:
           - "com.gradle.develocity"
           - "com.diffplug.spotless"
           - "org.gradle.toolchains.foojay-resolver-convention"
+        update-types:
+          - "minor"
+          - "patch"
       kotest:
         patterns:
           - "io.kotest:*"
           - "io.kotest.*:*"
+        update-types:
+          - "minor"
+          - "patch"
       junit:
         patterns:
           - "org.junit.*:*"
+        update-types:
+          - "minor"
+          - "patch"
       spock:
         patterns:
           - "org.spockframework:*"
+        update-types:
+          - "minor"
+          - "patch"
+      test-support:
+        patterns:
+          - "org.assertj:*"
+          - "com.lesfurets:*"
+        update-types:
+          - "minor"
+          - "patch"
       jetbrains:
         patterns:
           - "org.jetbrains:*"
           - "org.jetbrains.*:*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "docker"
     target-branch: "main"
     directory: "/local-jenkins"
     schedule:
-      interval: "weekly"
+      interval: "quarterly"
+    commit-message:
+      prefix: "build"
+      include: "scope"
     labels:
       - "infra"
     cooldown:
-      # Jenkins releases frequently; bumping the image version requires a
-      # corresponding plugins.txt refresh, so keep the same cadence as Jenkins plugins.
-      default-days: 60
+      # Bumping the image version requires a corresponding plugins.txt refresh.
+      default-days: 21
+    groups:
+      jenkins-images:
+        patterns:
+          - "jenkins/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/local-jenkins"
+    schedule:
+      interval: "quarterly"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    labels:
+      - "infra"
+    cooldown:
+      default-days: 21
+    groups:
+      jenkins-images:
+        patterns:
+          - "jenkins/*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "quarterly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
     labels:
       - "infra"
     cooldown:
-      default-days: 30
+      default-days: 21
     groups:
-      github-actions-first-party:
-        patterns:
-          - "actions/*"
-      gradle-actions:
-        patterns:
-          - "gradle/*"
-      third-party-actions:
+      actions-dependencies:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
