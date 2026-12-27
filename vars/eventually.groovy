@@ -17,7 +17,7 @@ def call(Map opts = [:], Closure condition) {
             log.info("Condition met on attempt ${attempt}")
             return
         }
-        if (attempt < maxAttempts) {
+        if (attempt <maxAttempts) {
             log.info("Waiting ${waitSeconds}s before retry")
             sleep(waitSeconds as int)
             waitSeconds = (waitSeconds * multiplier).toInteger()

@@ -16,11 +16,10 @@ class NotifyBuildTest extends PipelineTest {
     InvokerHelper.invokeMethod(base.loadScript("vars/notifyBuild.groovy"), "call", "SUCCESS");
     assertTrue(
         base.getHelper().getCallStack().stream()
-            .anyMatch(
-                c ->
-                    c.getMethodName().equals("echo")
-                        && c.toString().contains("SUCCESS")
-                        && c.toString().contains("my-service")
-                        && c.toString().contains("42")));
+            .anyMatch(c ->
+                c.getMethodName().equals("echo")
+                    && c.toString().contains("SUCCESS")
+                    && c.toString().contains("my-service")
+                    && c.toString().contains("42")));
   }
 }

@@ -16,7 +16,9 @@ import jenkins.model.Jenkins
 
 final List<Plugin> plugins = Jenkins.get().pluginManager.plugins.stream()
         .filter { p -> p.active && !p.deleted }
-        .map { p -> new Plugin(p.manifest.mainAttributes.getValue('Group-Id') ?: 'unknown', p.shortName, p.version) }
+        .map { p ->
+            new Plugin(p.manifest.mainAttributes.getValue('Group-Id') ?: 'unknown', p.shortName, p.version)
+        }
         .peek { p ->
             if (p.groupId == 'unknown') {
                 System.err.println "WARNING: no Group-Id for $p.shortName"
@@ -36,7 +38,9 @@ final String versions = plugins.stream()
         .collect(Collectors.joining('\n', '[versions]\n', ''))
 
 final String libraries = plugins.stream()
-        .map { p -> "${p.tomlKey.padRight(maxKeyLen)} = { module = \"${p.groupId}:${p.shortName}\", version.ref = \"${p.tomlKey}\" }" }
+        .map { p ->
+            "${p.tomlKey.padRight(maxKeyLen)} = { module = \"${p.groupId}:${p.shortName}\", version.ref = \"${p.tomlKey}\" }"
+        }
         .collect(Collectors.joining('\n', '[libraries]\n', ''))
 
 final String allPlugins = plugins.stream()

@@ -35,11 +35,10 @@ class RequireEnvTest extends PipelineTest {
     assertNotNull(thrown);
     assertTrue(
         base.getHelper().getCallStack().stream()
-            .anyMatch(
-                c ->
-                    c.getMethodName().equals("error")
-                        && c.toString().contains("API_KEY")
-                        && c.toString().contains("REGION")
-                        && !c.toString().contains("DEPLOY_TARGET")));
+            .anyMatch(c ->
+                c.getMethodName().equals("error")
+                    && c.toString().contains("API_KEY")
+                    && c.toString().contains("REGION")
+                    && !c.toString().contains("DEPLOY_TARGET")));
   }
 }

@@ -18,10 +18,10 @@ class BuildContext implements Serializable {
      * @param script the pipeline script to read env from
      */
     BuildContext(final Object script) {
-        this.jobName     = script.env.JOB_NAME      ?: 'unknown'
-        this.buildNumber = (script.env.BUILD_NUMBER  ?: '0').toInteger()
-        this.branch      = script.env.BRANCH_NAME    ?: 'unknown'
-        this.commitSha   = script.env.GIT_COMMIT     ?: 'unknown'
+        this.jobName = script.env.JOB_NAME ?: 'unknown'
+        this.buildNumber = (script.env.BUILD_NUMBER ?: '0').toInteger()
+        this.branch = script.env.BRANCH_NAME ?: 'unknown'
+        this.commitSha = script.env.GIT_COMMIT ?: 'unknown'
     }
 
     /**
