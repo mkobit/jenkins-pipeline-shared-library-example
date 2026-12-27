@@ -14,7 +14,6 @@ on:
       - '**.md'
       - 'LICENSE.txt'
       - '.gitignore'
-      - 'local-jenkins/**'
   workflow_dispatch:
 
 permissions: {}
