@@ -31,9 +31,8 @@ abstract class PipelineTest {
         .registerAllowedMethod(
             "error",
             List.of(String.class),
-            closure(
-                args -> {
-                  throw new IllegalStateException((String) args[0]);
-                }));
+            closure(args -> {
+              throw new IllegalStateException((String) args[0]);
+            }));
   }
 }

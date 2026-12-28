@@ -7,8 +7,8 @@ package com.mkobit.libraryexample
 interface PipelineLogger extends Serializable {
 
     int DEBUG = 1
-    int INFO  = 2
-    int WARN  = 3
+    int INFO = 2
+    int WARN = 3
     int ERROR = 4
 
     /**

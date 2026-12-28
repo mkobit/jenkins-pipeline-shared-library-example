@@ -19,11 +19,10 @@ class WithParallelMatrixTest extends PipelineTest {
         .registerAllowedMethod(
             "parallel",
             List.of(Map.class),
-            closure(
-                args -> {
-                  ((Map<?, ?>) args[0]).values().forEach(v -> ((Closure<?>) v).call());
-                  return null;
-                }));
+            closure(args -> {
+              ((Map<?, ?>) args[0]).values().forEach(v -> ((Closure<?>) v).call());
+              return null;
+            }));
   }
 
   @Test
@@ -34,11 +33,10 @@ class WithParallelMatrixTest extends PipelineTest {
         "call",
         new Object[] {
           Map.of("os", List.of("linux", "windows"), "jdk", List.of("11", "21")),
-          closure(
-              args -> {
-                receivedCombos.add((Map<?, ?>) args[0]);
-                return null;
-              })
+          closure(args -> {
+            receivedCombos.add((Map<?, ?>) args[0]);
+            return null;
+          })
         });
     assertEquals(4, receivedCombos.size());
     assertTrue(
