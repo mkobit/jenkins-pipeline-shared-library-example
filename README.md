@@ -86,7 +86,5 @@ Merge to `main` with a squash commit after the build passes.
 1. Replace `src/com/mkobit/libraryexample/` with your package structure and update `vars/`.
 2. Set `rootProject.name` in `settings.gradle.kts` to your Jenkins library name.
 3. To target a different Jenkins LTS line, set `sharedLibrary { jenkins { version = "..." } }` in `build.gradle.kts` (default: `2.479.1`).
-4. Pin to a released plugin version on the [Gradle Plugin Portal](https://plugins.gradle.org/plugin/com.mkobit.jenkins.pipelines.shared-library).
-5. Drop the composite-build wiring used during plugin development:
-   - Remove `includeBuild("../jenkins-pipeline-shared-libraries-gradle-plugin")` from `settings.gradle.kts`.
-   - Remove the `// TEMPLATE FORK` blocks in `.github/workflows/build.yml`.
+4. Update the plugin version in `gradle/libs.versions.toml` to the latest release on the [Gradle Plugin Portal](https://plugins.gradle.org/plugin/com.mkobit.jenkins.pipelines.shared-library).
+5. Delete `.github/workflows/composite.yml`, which tests this example against the plugin source, and run `gh actions-lock` to update the lockfile.
