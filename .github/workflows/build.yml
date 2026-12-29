@@ -9,11 +9,8 @@ on:
       - 'LICENSE.txt'
       - '.gitignore'
       - 'local-jenkins/**'
+  # Build is a required check, so a path filter here would block pull requests that skip it.
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE.txt'
-      - '.gitignore'
   workflow_dispatch:
 
 permissions: {}
