@@ -11,7 +11,8 @@ An example [Jenkins Pipeline Shared Library](https://jenkins.io/doc/book/pipelin
 | `src/` | Groovy shared library classes |
 | `vars/` | Pipeline step scripts |
 | `resources/` | Files accessible via `libraryResource()` |
-| `test/unit/` | [JenkinsPipelineUnit](https://github.com/lesfurets/JenkinsPipelineUnit) — fast, no Jenkins runtime |
+| `test/unit/java/` | [JenkinsPipelineUnit](https://github.com/lesfurets/JenkinsPipelineUnit) and JUnit Jupiter — fast, no Jenkins runtime |
+| `test/unit/groovy/` | [Spock](https://spockframework.org/) specifications for the `src/` classes |
 | `test/integration/` | Plugin-provided integration suite — [JUnit Jupiter](https://junit.org/junit5/) via `@WithJenkins` |
 
 ## Library contents
@@ -33,13 +34,29 @@ An example [Jenkins Pipeline Shared Library](https://jenkins.io/doc/book/pipelin
 | Step | Signature | Purpose |
 |---|---|---|
 | `captureBuildInfo` | `call(PipelineLogger log = null)` | Logs job metadata; demonstrates optional logger injection |
+| `deployTo` | `call(String environment, Closure body)` | Runs a deployment only when `BranchPolicy` maps the branch to that environment |
 | `eventually` | `call(Map opts = [:], Closure condition)` | Polls a boolean closure with exponential backoff |
 | `nextReleaseVersion` | `call(String fallback = 'v0.0.0')` | Computes next version from git tags and conventional commits |
-| `notifyBuild` | `call(String status)` | Emits a build notification message with job metadata |
+| `notifyBuild` | `call(String status)` | Emits a build notification message with job metadata, and the PR number and title on a PR build |
+| `requireCleanMergeTarget` | `call()` | Fails a PR build that does not target the main branch or a release branch |
 | `requireConventionalPrTitle` | `call()` | Fails the build if the PR title is not a conventional commit |
 | `requireEnv` | `call(String... names)` | Fails the build if any named env vars are absent |
 | `tagBuild` | `call(String label)` | Sets `currentBuild.displayName` and `description` |
 | `withParallelMatrix` | `call(Map axes, Closure body)` | Runs a closure for every combination of axis values in parallel |
+
+## Multibranch pipelines
+
+These steps use the variables that the [GitHub Branch Source plugin](https://plugins.jenkins.io/github-branch-source/) sets for each branch and pull request:
+
+```groovy
+requireConventionalPrTitle()
+requireCleanMergeTarget()
+deployTo('staging') { sh './deploy.sh staging' }
+deployTo('production') { sh './deploy.sh production' }
+notifyBuild(currentBuild.currentResult)
+```
+
+`MultibranchPipelineTest` sets the same variables in the script, so the tests do not connect to GitHub.
 
 ## Design patterns demonstrated
 

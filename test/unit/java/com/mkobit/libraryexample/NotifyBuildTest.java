@@ -22,4 +22,22 @@ class NotifyBuildTest extends PipelineTest {
                     && c.toString().contains("my-service")
                     && c.toString().contains("42")));
   }
+
+  @Test
+  void includesPullRequestOnPrBuild() {
+    base.getBinding()
+        .setProperty(
+            "env",
+            Map.of(
+                "JOB_NAME", "my-service",
+                "BRANCH_NAME", "PR-42",
+                "CHANGE_ID", "42",
+                "CHANGE_TITLE", "feat: add login"));
+    InvokerHelper.invokeMethod(base.loadScript("vars/notifyBuild.groovy"), "call", "SUCCESS");
+    assertTrue(
+        base.getHelper().getCallStack().stream()
+            .anyMatch(c ->
+                c.getMethodName().equals("echo")
+                    && c.toString().contains("PR #42: feat: add login")));
+  }
 }

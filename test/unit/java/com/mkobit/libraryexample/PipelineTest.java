@@ -32,7 +32,7 @@ abstract class PipelineTest {
             "error",
             List.of(String.class),
             closure(args -> {
-              throw new IllegalStateException((String) args[0]);
+              throw new IllegalStateException(args[0].toString());
             }));
   }
 }

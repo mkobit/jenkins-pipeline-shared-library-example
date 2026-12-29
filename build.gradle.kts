@@ -34,7 +34,8 @@ codenarc {
   toolVersion = libs.versions.codenarc.get()
   configFile = file("config/codenarc/codenarc-src.xml")
   reportFormat = "text"
-  sourceSets = sourceSets + listOf(scriptsSourceSet)
+  // The rules are for pipeline code, so they do not apply to the Spock specifications.
+  sourceSets = listOf(project.sourceSets.main.get(), scriptsSourceSet)
 }
 
 sharedLibrary {
@@ -54,6 +55,7 @@ testing {
       useJUnitJupiter(libs.versions.junit.jupiter)
       sources {
         java.setSrcDirs(listOf("test/unit/java"))
+        groovy.setSrcDirs(listOf("test/unit/groovy"))
       }
       dependencies {
         // TODO: https://github.com/mkobit/jenkins-pipeline-shared-libraries-gradle-plugin/issues/161
