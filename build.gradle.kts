@@ -54,6 +54,7 @@ testing {
       useJUnitJupiter(libs.versions.junit.jupiter)
       sources {
         java.setSrcDirs(listOf("test/unit/java"))
+        groovy.setSrcDirs(listOf("test/unit/groovy"))
       }
       dependencies {
         // TODO: https://github.com/mkobit/jenkins-pipeline-shared-libraries-gradle-plugin/issues/161
